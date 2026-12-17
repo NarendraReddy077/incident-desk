@@ -7,6 +7,11 @@ ul { list-style: none; padding: 0; }
 li { padding: .75rem; margin-bottom: .5rem; border: 1px solid #8886; border-left: 6px solid #6b7280; }
 li div { flex: 1; min-width: 14rem; }
 small { display: block; }
+.status-history { margin-top: .5rem; }
+.status-history > strong { font-size: .9rem; }
+.status-history-entries { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.status-history-entry { display: flex; flex-wrap: wrap; gap: .25rem; }
+.status-history-entry time { color: #888; }
 .medium { border-left-color: #2563eb; }
 .high { border-left-color: #d97706; }
 .critical { border-left-color: #dc2626; }

@@ -42,7 +42,7 @@ Needs Node.js 20+ and MongoDB (local or Atlas).
 - No authentication, so anyone with access can change or delete data
 - No pagination (latest 100 only) and no live updates
 - Mean time to resolve uses the latest resolution of reopened incidents, measured from creation
-- No automated UI tests; history is stored but not shown in the UI
+- No automated UI tests
 
 ## AI development experience
 The initial code, tests and README were generated with an AI assistant (Claude). My Code0 work is recorded below.
@@ -58,3 +58,9 @@ The initial code, tests and README were generated with an AI assistant (Claude).
 - How Code0 helped: It found untested cases: reopening, bad or missing IDs on PATCH, invalid status values, concurrent updates and an unexpected stored status.
 - Verification: I added tests for reopening, IDs and status values, and ran npm test (5 passed).
 - Outcome: Added two tests and a guard for unexpected stored statuses. The concurrency conflict and that guard are still untested.
+
+### Add a feature
+- Prompt: Show each incident's status history in the UI.
+- How Code0 helped: It proposed a plan, and after my approval edited App.jsx and styles.css to show each status change with its time.
+- Verification: Its own build check did not finish (first run from the wrong folder, retry declined), so I ran the build myself, reviewed the diff and tested the timeline in the browser.
+- Outcome: The status history now appears on each incident card.

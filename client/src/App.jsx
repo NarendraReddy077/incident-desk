@@ -60,6 +60,19 @@ export default function App() {
             <div>
               <strong>{item.title}</strong>
               <small>{item.service}, {item.severity}, {item.status}, {new Date(item.createdAt).toLocaleString()}</small>
+              <section className="status-history" aria-label="Status history">
+                <strong>Status history</strong>
+                {item.history?.length ? (
+                  <div className="status-history-entries">
+                    {item.history.map((entry, index) => (
+                      <div className="status-history-entry" key={`${entry.status}-${entry.at}-${index}`}>
+                        <span>{entry.status}</span>
+                        <time dateTime={entry.at}>{new Date(entry.at).toLocaleString()}</time>
+                      </div>
+                    ))}
+                  </div>
+                ) : <small>No status history available.</small>}
+              </section>
             </div>
             <button onClick={() => run(() => api.move(item._id, NEXT[item.status][0]))}>{NEXT[item.status][1]}</button>
             <button onClick={() => window.confirm('Delete this incident?') && run(() => api.remove(item._id))}>Delete</button>
