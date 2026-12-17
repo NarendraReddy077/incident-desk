@@ -53,4 +53,8 @@ The initial code, tests and README were generated with an AI assistant (Claude).
 - Verification: I compared the trace with App.jsx, api.js and app.js, and watched the PATCH request and reloads in the browser's Network tab. I also noted that it omitted the 400 response for malformed IDs.
 - Outcome: I understand the status update path and its error cases. No code changes were needed.
 
-
+### Test edge cases
+- Prompt: Find edge cases in the status route that the tests miss.
+- How Code0 helped: It found untested cases: reopening, bad or missing IDs on PATCH, invalid status values, concurrent updates and an unexpected stored status.
+- Verification: I added tests for reopening, IDs and status values, and ran npm test (5 passed).
+- Outcome: Added two tests and a guard for unexpected stored statuses. The concurrency conflict and that guard are still untested.

@@ -44,7 +44,7 @@ app.patch('/api/incidents/:id/status', wrap(async (req, res) => {
   const { status } = req.body ?? {};
   const current = await Incident.findById(req.params.id);
   if (!current) throw fail(404, 'Incident not found');
-  if (!TRANSITIONS[current.status].includes(status)) {
+  if (!TRANSITIONS[current.status]?.includes(status)) {
     throw fail(409, `Cannot move from ${current.status} to ${status}`);
   }
   // Matching on the old status stops two users from applying the same change twice.
