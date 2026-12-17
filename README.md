@@ -34,9 +34,9 @@ Needs Node.js 20+ and MongoDB (local or Atlas).
 `cd server && npm test` runs API tests on an in-memory MongoDB (downloaded on first run).
 
 ## Screenshots
-![Dashboard](docs/dashboard.png)
+![Dashboard](docs/dashboard_updated.png)
 
-![Filtered by resolved](docs/filtered.png)
+![Filtered by resolved](docs/filtered_updated.png)
 
 ## Known limitations
 - No authentication, so anyone with access can change or delete data
